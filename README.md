@@ -15,12 +15,11 @@ FocusLens is a privacy-first application that helps you build better focus habit
 
 #### Prerequisites
 
-- **Python 3.8 or higher** (required for MediaPipe)
-- **64-bit Python** (MediaPipe doesn't support 32-bit)
+- **Python 3.10 or 3.11** (64-bit) - Required for MediaPipe compatibility
 - Webcam access
 - Windows/Mac/Linux
 
-> ⚠️ **Important**: If you're using Python 3.7 or 32-bit Python, you'll need to upgrade. Download the latest 64-bit Python from [python.org](https://www.python.org/downloads/).
+> ⚠️ **Important**: Python 3.12+ and 3.9 or below are not fully supported. Use Python 3.10 or 3.11 (64-bit) for best compatibility. Download from [python.org](https://www.python.org/downloads/).
 
 #### Installation
 
@@ -34,18 +33,29 @@ python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-3. **Test your setup**:
+Or if using Python 3.10 specifically:
+```bash
+py -3.10 -m pip install -r requirements.txt
+```
+
+3. **Test your setup** (optional):
 ```bash
 python test_setup.py
 ```
 
-4. **Run the app**:
+#### Running the Application
+
 ```bash
-streamlit run app.py
+# Using Python 3.10
+py -3.10 app_flask.py
+
+# Or using default Python
+python app_flask.py
 ```
 
-5. Grant webcam permissions when prompted
+Then open **http://localhost:5000** in your browser.
 
+> 💡 **Tip**: The app uses WebSockets for smooth real-time video streaming without flickering!
 ### 🎯 How It Works
 
 FocusLens uses MediaPipe Face Mesh to extract facial landmarks and computes attention signals:
@@ -96,7 +106,8 @@ After each session, get insights like:
 
 - **Computer Vision**: OpenCV, MediaPipe Face Mesh
 - **Processing**: Python, NumPy
-- **UI**: Streamlit
+- **UI**: Flask + WebSocket (recommended) or Streamlit
+- **Real-time Communication**: Flask-SocketIO, WebSockets
 - **Voice**: pyttsx3 (Text-to-Speech)
 
 ### 🔧 Troubleshooting
@@ -110,20 +121,28 @@ This error means you're using an incompatible Python version or architecture.
    ```bash
    python --version
    ```
+   Must be Python 3.10.x or 3.11.x
+
 2. Check if you're using 64-bit:
    ```bash
    python -c "import platform; print(platform.architecture()[0])"
    ```
-3. If you see Python 3.7 or "32bit", you need to upgrade:
-   - Download Python 3.8+ (64-bit) from [python.org](https://www.python.org/downloads/)
+   Must show: `64bit`
+
+3. If you see Python 3.9, 3.12+, or "32bit", you need to upgrade:
+   - Download Python 3.10 or 3.11 (64-bit) from [python.org](https://www.python.org/downloads/)
    - Make sure to select the "64-bit" installer
-   - Reinstall dependencies after upgrading
+   - During installation, check "Add Python to PATH"
+   - Reinstall dependencies after upgrading:
+     ```bash
+     py -3.10 -m pip install -r requirements.txt
+     ```
 
 #### "Could not access webcam"
 
 - Make sure no other application is using your webcam
 - Check webcam permissions in your OS settings
-- Try a different camera index: modify `cv2.VideoCapture(0)` to `cv2.VideoCapture(1)` in `app.py`
+- Try a different camera index: modify `cv2.VideoCapture(0)` to `cv2.VideoCapture(1)` in `app_flask.py`
 
 #### Voice reminders not working
 
